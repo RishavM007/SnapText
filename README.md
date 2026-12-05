@@ -12,7 +12,7 @@ Move text between phones, personal laptops, and shared computers without signing
 [![Upstash Redis](https://img.shields.io/badge/Upstash_Redis-00E9A3?style=for-the-badge&logo=redis&logoColor=white)](https://upstash.com/)
 [![Tesseract.js](https://img.shields.io/badge/OCR-Tesseract.js-5A45FF?style=for-the-badge)](https://tesseract.projectnaptha.com/)
 
-**~300 users | 5-minute expiry | single-use retrieval | 3,227 req/s recorded at 1,000 outstanding requests**
+**~300 users** &nbsp;•&nbsp; **500/500 transfer tests passed** &nbsp;•&nbsp; **100-way concurrency** &nbsp;•&nbsp; **100% payload accuracy**
 
 </div>
 
