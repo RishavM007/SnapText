@@ -2,7 +2,7 @@
 
 # SnapText
 
-### Temporary cross-device text sharing with built-in OCR
+### Ephemeral cross-device text sharing with built-in OCR
 
 Move text between phones, personal laptops, and shared computers without signing in to personal email or messaging accounts.
 
