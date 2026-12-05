@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Free Image to Text OCR Tool | SnapText",
   description:
     "Use SnapText's free OCR tool to extract text from images, screenshots, and scanned documents. Get editable text instantly with no signup required.",
-  alternates: { canonical: "https://send-anywhere-text.com/ocr" },
+  alternates: { canonical: "https://www.send-anywhere-text.com/ocr" },
   keywords: [
     "free OCR tool",
     "image to text",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "website",
-    url: "https://send-anywhere-text.com/ocr",
+    url: "https://www.send-anywhere-text.com/ocr",
     siteName: "SnapText",
     title: "Free Image to Text OCR Tool | SnapText",
     description:

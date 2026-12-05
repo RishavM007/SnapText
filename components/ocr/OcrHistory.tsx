@@ -27,16 +27,16 @@ export default function OcrHistory({
   return (
     <section className="mt-6">
       <div className="mb-3 flex items-center justify-between gap-3">
-        <h2 className="text-sm font-semibold uppercase tracking-[0.24em] text-[#7d93ff]">
+        <h2 className="text-sm font-extrabold uppercase tracking-[0.16em] text-[#2457f5]">
           Image Text History
         </h2>
-        <span className="text-xs font-medium text-white/42">
+        <span className="text-xs font-medium text-[#77766f]">
           {history.length} saved
         </span>
       </div>
 
       {history.length === 0 ? (
-        <div className="rounded-[1.75rem] border border-dashed border-white/10 bg-[rgba(10,14,31,0.86)] px-4 py-6 text-center text-sm text-white/48">
+        <div className="rounded-xl border border-dashed border-[#c9c7bd] bg-[#faf9f5] px-4 py-6 text-center text-sm text-[#77766f]">
           Extracted text will appear here after your first scan.
         </div>
       ) : (
@@ -44,21 +44,21 @@ export default function OcrHistory({
           {history.map((item) => (
             <article
               key={item.id}
-              className="rounded-[1.75rem] border border-white/10 bg-[linear-gradient(180deg,rgba(18,21,45,0.96)_0%,rgba(11,15,33,0.98)_100%)] p-4 shadow-[0_24px_60px_-38px_rgba(0,0,0,0.95)]"
+              className="rounded-xl border border-[#d8d6cd] bg-[#faf9f5] p-4"
             >
               <div className="mb-3 flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-white">
+                  <p className="truncate text-sm font-bold text-[#171714]">
                     {item.fileName}
                   </p>
-                  <p className="mt-1 text-xs text-white/45">
+                  <p className="mt-1 text-xs text-[#77766f]">
                     {formatHistoryTime(item.createdAt)}
                     {item.confidence !== null ? ` · ${item.confidence}%` : ""}
                   </p>
                 </div>
               </div>
 
-              <p className="line-clamp-4 whitespace-pre-wrap text-sm leading-6 text-white/68">
+              <p className="line-clamp-4 whitespace-pre-wrap text-sm leading-6 text-[#55544e]">
                 {item.text}
               </p>
 
@@ -66,14 +66,14 @@ export default function OcrHistory({
                 <button
                   type="button"
                   onClick={() => onSelect(item.text)}
-                  className="rounded-xl bg-[linear-gradient(90deg,#734dff_0%,#5d8fff_100%)] px-3 py-2 text-xs font-semibold text-white transition hover:brightness-110"
+                  className="rounded-md bg-[#2457f5] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#1747dc]"
                 >
                   View
                 </button>
                 <button
                   type="button"
                   onClick={() => void copyHistoryItem(item.text)}
-                  className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-white/78 transition hover:bg-white/[0.08]"
+                  className="rounded-md border border-[#c9c7bd] bg-white px-3 py-2 text-xs font-bold text-[#171714] transition hover:bg-[#f0efe9]"
                 >
                   Copy
                 </button>

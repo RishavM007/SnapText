@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Manrope, Sora } from "next/font/google";
+import { JetBrains_Mono, Manrope } from "next/font/google";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import ToastProvider from "@/components/ToastProvider";
@@ -10,18 +10,13 @@ const manrope = Manrope({
   subsets: ["latin"],
 });
 
-const sora = Sora({
-  variable: "--font-sora",
-  subsets: ["latin"],
-});
-
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://send-anywhere-text.com"),
+  metadataBase: new URL("https://www.send-anywhere-text.com"),
   title: "SnapText | Temporary Text Sharing & Burn-After-Reading Codes",
   description:
     "SnapText is a fast temporary text sharing tool for sending text with short-lived private links and burn-after-reading access codes.",
@@ -66,11 +61,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${sora.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${manrope.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-[#050816] text-white">
+      <body className="flex min-h-full flex-col bg-[#f5f4ef] text-[#171714]">
         <SiteHeader />
-        <main className="relative z-0 flex-1 bg-[#050816]">{children}</main>
+        <main className="relative z-0 flex-1 bg-[#f5f4ef]">{children}</main>
         <SiteFooter />
         <ToastProvider />
       </body>

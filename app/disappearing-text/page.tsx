@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Disappearing Text - Messages That Vanish After Reading | SnapText",
   description:
     "Send disappearing text that vanishes after being read. Ephemeral messaging for privacy-sensitive communication. Free and instant.",
-  alternates: { canonical: "https://send-anywhere-text.com/disappearing-text"}, keywords:
+  alternates: { canonical: "https://www.send-anywhere-text.com/disappearing-text"}, keywords:
     "disappearing text, vanishing text, text that disappears, vanish after reading, disappearing messages, message that disappears",
 };
 

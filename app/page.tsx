@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "SnapText | Share Text with Secure Temporary Links",
   description:
     "Share text instantly with temporary private links and burn-after-reading access. Fast, no signup required, and built for quick secure sharing across devices.",
-  alternates: { canonical: "https://send-anywhere-text.com" },
+  alternates: { canonical: "https://www.send-anywhere-text.com" },
   keywords: [
     "text sharing",
     "temporary text sharing",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "website",
-    url: "https://send-anywhere-text.com",
+    url: "https://www.send-anywhere-text.com",
     siteName: "SnapText",
     title: "SnapText | Share Text with Secure Temporary Links",
     description:

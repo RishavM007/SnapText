@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Contact SNAPTEXT | Support, Partnerships, and Product Inquiries",
   description:
     "Contact the SNAPTEXT team for platform support, product feedback, business conversations, technical issues, and trust or safety questions.",
-  alternates: { canonical: "https://send-anywhere-text.com/contact"}, keywords: [
+  alternates: { canonical: "https://www.send-anywhere-text.com/contact"}, keywords: [
     "contact SNAPTEXT",
     "SnapText support",
     "temporary sharing support",
@@ -71,13 +71,13 @@ export default function ContactPage() {
         <div className="flex flex-wrap items-center justify-center gap-3">
           <a
             href="mailto:support@snaptext.app"
-            className="rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-slate-100"
+            className="rounded-lg bg-[#2457f5] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#1747dc]"
           >
             Email support
           </a>
           <Link
             href="/privacy-policy"
-            className="rounded-full border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/15"
+            className="rounded-lg border border-[#c9c7bd] bg-white px-5 py-3 text-sm font-bold text-[#171714] transition hover:bg-[#f5f4ef]"
           >
             Privacy policy
           </Link>
@@ -86,16 +86,16 @@ export default function ContactPage() {
 
       <div className="mx-auto mt-14 w-full max-w-[1320px] px-4 sm:mt-16 sm:px-6 lg:mt-20 lg:px-8">
         <section className="py-4">
-          <div className="grid gap-10 rounded-[2.25rem] border border-white/10 bg-[linear-gradient(180deg,rgba(18,21,45,0.97)_0%,rgba(11,15,33,0.98)_100%)] px-6 py-8 text-white shadow-[0_35px_80px_-45px_rgba(0,0,0,1)] md:grid-cols-3 lg:px-8">
+          <div className="grid gap-10 rounded-2xl border border-[#c9c7bd] bg-white px-6 py-8 text-[#171714] shadow-[0_18px_50px_-36px_rgba(23,23,20,0.3)] md:grid-cols-3 lg:px-8">
             {channels.map((channel) => (
               <div key={channel.title}>
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#7d93ff]">
+                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#2457f5]">
                   {channel.title}
                 </p>
-                <p className="mt-3 text-xl font-semibold text-white">
+                <p className="mt-3 text-xl font-extrabold text-[#171714]">
                   {channel.detail}
                 </p>
-                <p className="mt-3 text-sm leading-8 text-white/64 sm:text-base">
+                <p className="mt-3 text-sm leading-8 text-[#626159] sm:text-base">
                   {channel.description}
                 </p>
               </div>
@@ -103,23 +103,23 @@ export default function ContactPage() {
           </div>
         </section>
 
-        <section className="mt-16 rounded-[2.4rem] border border-white/10 bg-[rgba(10,14,31,0.9)] px-6 py-8 text-white shadow-[0_35px_80px_-45px_rgba(0,0,0,1)] sm:px-8 sm:py-10 lg:px-10 lg:py-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#7d93ff]">
+        <section className="mt-16 rounded-2xl border border-[#c9c7bd] bg-[#ecebe5] px-6 py-8 text-[#171714] sm:px-8 sm:py-10 lg:px-10 lg:py-12">
+          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#2457f5]">
             FAQ
           </p>
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#171714] sm:text-4xl">
             Common questions about support, privacy, and communication.
           </h2>
-          <div className="mt-8 divide-y divide-white/10">
+          <div className="mt-8 divide-y divide-[#c9c7bd]">
             {faq.map((item) => (
               <details key={item.question} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-lg font-semibold text-white">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-lg font-bold text-[#171714]">
                   <span>{item.question}</span>
-                  <span className="text-2xl font-light text-white/42 transition group-open:rotate-45">
+                  <span className="text-2xl font-light text-[#77766f] transition group-open:rotate-45">
                     +
                   </span>
                 </summary>
-                <p className="mt-3 max-w-3xl text-sm leading-8 text-white/64 sm:text-base">
+                <p className="mt-3 max-w-3xl text-sm leading-8 text-[#626159] sm:text-base">
                   {item.answer}
                 </p>
               </details>

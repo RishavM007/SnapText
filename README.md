@@ -2,11 +2,11 @@
 
 # SnapText
 
-### Ephemeral cross-device text sharing with built-in OCR
+### Temporary cross-device text sharing with built-in OCR
 
 Move text between phones, personal laptops, and shared computers without signing in to personal email or messaging accounts.
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Open_SnapText-6C63FF?style=for-the-badge)](https://snap-text-xi.vercel.app/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Open_SnapText-2457F5?style=for-the-badge)](https://www.send-anywhere-text.com/)
 [![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Upstash Redis](https://img.shields.io/badge/Upstash_Redis-00E9A3?style=for-the-badge&logo=redis&logoColor=white)](https://upstash.com/)
@@ -121,7 +121,7 @@ utils/
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/RishavSthyra/SnapText.git
+git clone https://github.com/RishavM007/SnapText.git
 cd SnapText
 npm install
 ```
@@ -173,4 +173,4 @@ For deployment, configure the same environment variables in Vercel and keep Redi
 
 ## Author
 
-Built by [Rishav Mondal](https://github.com/RishavSthyra).
+Built by [Rishav Mondal](https://github.com/RishavM007).

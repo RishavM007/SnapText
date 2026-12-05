@@ -35,22 +35,22 @@ interface SentShareState {
 
 const featureCards = [
   {
-    title: "Private & Secure",
-    description: "Your data is encrypted and never stored permanently.",
+    title: "No account needed",
+    description: "Open the site, paste your text and move on.",
     icon: (
       <ShieldCheck className="h-5 w-5" strokeWidth={1.8} />
     ),
   },
   {
-    title: "Fast & Simple",
-    description: "Share text in seconds, not minutes.",
+    title: "Gone in five minutes",
+    description: "Unopened shares expire automatically from Redis.",
     icon: (
       <Zap className="h-5 w-5" strokeWidth={1.8} />
     ),
   },
   {
-    title: "Short & Shareable",
-    description: "Get a clean, short link easy to share anywhere.",
+    title: "Read once",
+    description: "Copy the text and the share becomes unavailable.",
     icon: (
       <Link2 className="h-5 w-5" strokeWidth={1.8} />
     ),
@@ -82,23 +82,16 @@ function SidebarCard({
     <button
       type="button"
       onClick={onClick}
-      className={`group relative flex min-h-[122px] w-full flex-col items-center justify-center gap-2.5 px-2 py-3 text-center transition ${
-        active ? "text-white" : "text-white/62 hover:text-white"
+      className={`group flex items-center gap-2 border-b-2 px-4 py-4 text-sm font-bold transition ${
+        active ? "border-[#2457f5] text-[#171714]" : "border-transparent text-[#6a6962] hover:text-[#171714]"
       }`}
     >
       <span
-        className={`relative flex h-12 w-12 items-center justify-center rounded-[18px] border shadow-[rgba(0,0,0,0.4)_0px_2px_4px,rgba(0,0,0,0.3)_0px_7px_13px_-3px,rgba(0,0,0,0.2)_0px_-3px_0px_inset] transition ${
-          active
-            ? "border-[#8a7dff]/55 bg-[linear-gradient(180deg,rgba(126,111,255,0.3),rgba(69,74,141,0.44))] text-[#88a6ff]"
-            : "border-white/10 bg-white/[0.05] text-white/52 group-hover:text-[#88a6ff]"
-        }`}
+        className={`flex h-7 w-7 items-center justify-center rounded-md ${active ? "bg-[#e5ebff] text-[#2457f5]" : "bg-[#ecebe5] text-[#77766f]"}`}
       >
         {icon}
       </span>
-      <span className="relative text-[17px] font-medium">{label}</span>
-      {active && (
-        <span className="pointer-events-none absolute bottom-1 h-8 w-16 rounded-full bg-[#715cff]/28 blur-2xl" />
-      )}
+      <span>{label}</span>
     </button>
   );
 }
@@ -113,15 +106,15 @@ function StatCard({
   label: string;
 }) {
   return (
-    <div className="flex items-center gap-3 rounded-[18px] border border-white/8 bg-white/[0.03] px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]">
-      <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/8 bg-[#131834] text-[#7d93ff]">
+    <div className="flex items-center gap-3 rounded-lg border border-[#d8d6cd] bg-[#faf9f5] px-4 py-3">
+      <span className="flex h-9 w-9 items-center justify-center rounded-md bg-[#e5ebff] text-[#2457f5]">
         {icon}
       </span>
       <span>
-        <span className="block text-xl font-semibold leading-none text-white">
+        <span className="block text-xl font-bold leading-none text-[#171714]">
           {value}
         </span>
-        <span className="mt-1 block text-xs text-white/48">{label}</span>
+        <span className="mt-1 block text-xs text-[#6a6962]">{label}</span>
       </span>
     </div>
   );
@@ -138,14 +131,14 @@ function InlineStat({
 }) {
   return (
     <div className="flex items-center gap-3">
-      <span className="flex h-10 w-10 items-center justify-center rounded-[14px] border border-white/8 bg-[#131834] text-[#7d93ff] shadow-[rgba(0,0,0,0.32)_0px_2px_4px,rgba(0,0,0,0.24)_0px_7px_12px_-3px,rgba(0,0,0,0.2)_0px_-3px_0px_inset]">
+      <span className="flex h-9 w-9 items-center justify-center rounded-md bg-[#e5ebff] text-[#2457f5]">
         {icon}
       </span>
       <span>
-        <span className="block text-[15px] font-semibold leading-none text-white">
+        <span className="block text-[15px] font-bold leading-none text-[#171714]">
           {value}
         </span>
-        <span className="mt-1 block text-xs text-white/48">{label}</span>
+        <span className="mt-1 block text-xs text-[#6a6962]">{label}</span>
       </span>
     </div>
   );
@@ -165,22 +158,19 @@ function GlowButton({
   const primary = variant === "primary";
 
   return (
-    <div className="relative inline-flex">
+    <div className="inline-flex">
       <button
         type="button"
         onClick={onClick}
         disabled={disabled}
-        className={`relative z-10 inline-flex h-[50px] items-center justify-center rounded-[16px] px-6 text-base font-semibold transition disabled:cursor-not-allowed disabled:opacity-60 ${
+        className={`inline-flex h-12 items-center justify-center rounded-lg px-5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-45 ${
           primary
-            ? "bg-[linear-gradient(90deg,#734dff_0%,#5d8fff_100%)] text-white hover:brightness-110"
-            : "border border-white/10 bg-white/[0.04] text-white hover:bg-white/[0.08]"
+            ? "bg-[#2457f5] text-white hover:bg-[#1747dc]"
+            : "border border-[#c9c7bd] bg-white text-[#171714] hover:bg-[#f0efe9]"
         }`}
       >
         {children}
       </button>
-      {primary && (
-        <div className="pointer-events-none absolute inset-x-6 bottom-[-10px] h-8 rounded-full bg-[linear-gradient(90deg,rgba(115,77,255,0.65),rgba(93,143,255,0.55))] blur-xl" />
-      )}
     </div>
   );
 }
@@ -415,295 +405,195 @@ export default function SnapText() {
         : formatCountdown(secondsLeft);
 
   return (
-    <section className="relative min-h-screen overflow-hidden bg-[#050816] px-4 pb-6 pt-36 text-white sm:px-6 sm:pt-40">
-      <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_18%,rgba(100,76,255,0.16),transparent_22%),radial-gradient(circle_at_50%_72%,rgba(112,84,255,0.1),transparent_20%)]" />
-        <div className="absolute inset-0 opacity-55 [background-image:radial-gradient(circle_at_2px_2px,rgba(255,255,255,0.07)_1px,transparent_0)] [background-size:30px_30px]" />
-      </div>
+    <section className="min-h-screen bg-[#f5f4ef] px-5 pb-20 pt-32 sm:px-8 sm:pt-36">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid items-start gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+          <div className="lg:sticky lg:top-32">
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#2457f5]">
+              Text transfer without the login
+            </p>
+            <h1 className="mt-5 max-w-xl text-5xl font-extrabold leading-[0.98] tracking-[-0.055em] text-[#171714] sm:text-6xl lg:text-7xl">
+              Move text.<br />Not accounts.
+            </h1>
+            <p className="mt-7 max-w-lg text-lg leading-8 text-[#5f5e57]">
+              Paste on one device, enter a six-digit code on another, and copy.
+              No signup, inbox or permanent message history.
+            </p>
 
-      <div className="relative mx-auto max-w-7xl">
-        <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex rounded-[12px] border border-white/8 bg-white/[0.03] px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.42em] text-[#7d93ff] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
-            SNAPTEXT
-          </span>
-          <h1 className="font-display mt-8 text-5xl font-semibold tracking-tight text-white sm:text-6xl">
-            Share{" "}
-            <span className="bg-[linear-gradient(90deg,#8e73ff_10%,#5a87ff_95%)] bg-clip-text text-transparent">
-              Text
-            </span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-xl text-white/60">
-            Instantly share text with a short, secure link.
-          </p>
-        </div>
-
-        <div className="relative mx-auto mt-16 max-w-[1045px]">
-          <div className="pointer-events-none absolute inset-x-14 top-1/2 h-[320px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(108,86,255,0.24),rgba(108,86,255,0.08)_42%,transparent_74%)] blur-3xl" />
-          <div className="pointer-events-none absolute inset-x-28 top-[-42px] h-20 rounded-full bg-[radial-gradient(circle,rgba(118,92,255,0.4),transparent_72%)] blur-2xl" />
-          <div className="pointer-events-none absolute inset-x-24 bottom-[-52px] h-24 rounded-full bg-[radial-gradient(circle,rgba(92,124,255,0.32),transparent_74%)] blur-3xl" />
-
-          <div
-            id="share-workspace"
-            className="relative overflow-hidden rounded-[34px] border border-[#2f2758] bg-[linear-gradient(180deg,rgba(18,21,45,0.97)_0%,rgba(11,15,33,0.98)_100%)] shadow-[0_35px_80px_-45px_rgba(0,0,0,1)]"
-          >
-            <div className="pointer-events-none absolute inset-x-16 top-0 h-px bg-gradient-to-r from-transparent via-[#7c61ff] to-transparent opacity-85" />
-            <div className="pointer-events-none absolute inset-x-16 bottom-0 h-px bg-gradient-to-r from-transparent via-[#6a86ff] to-transparent opacity-75" />
-
-            <div className="grid lg:grid-cols-[120px_minmax(0,1fr)]">
-              <aside className="border-b border-white/6 p-5 lg:border-b-0 lg:border-r lg:border-white/6">
-                <SidebarCard
-                  active={mode === "send"}
-                  label="Send"
-                  onClick={() => {
-                    setMode("send");
-                    setError("");
-                  }}
-                  icon={<PenLine className="h-5 w-5" strokeWidth={1.8} />}
-                />
-                <div className="h-1.5" />
-                <SidebarCard
-                  active={mode === "receive"}
-                  label="Receive"
-                  onClick={() => {
-                    setMode("receive");
-                    setError("");
-                  }}
-                  icon={<Download className="h-5 w-5" strokeWidth={1.8} />}
-                />
-              </aside>
-
-              <div className="relative p-6 sm:p-8 lg:px-8 lg:py-7">
-                {error && (
-                  <div className="mb-5 rounded-2xl border border-rose-400/20 bg-rose-400/10 px-4 py-3 text-sm text-rose-100">
-                    {error}
-                  </div>
-                )}
-
-                {mode === "send" && !sentShare && (
-                  <>
-                    <div className="flex items-center justify-between text-[15px] font-medium text-white/76">
-                      <span className="text-white/72">Paste your text here...</span>
-                      <span className="text-white/68">
-                        {draft.length.toLocaleString()} /{" "}
-                        {SHARE_TEXT_MAX_CHARACTERS.toLocaleString()}
-                      </span>
-                    </div>
-
-                    <div className="mt-7 overflow-hidden rounded-[24px] border border-white/8 bg-[#171b35] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
-                      <textarea
-                        value={draft}
-                        onChange={(event) =>
-                          setDraft(
-                            event.target.value.slice(
-                              0,
-                              SHARE_TEXT_MAX_CHARACTERS
-                            )
-                          )
-                        }
-                        onKeyDown={handleComposerKeyDown}
-                        placeholder="Paste your text here..."
-                        spellCheck
-                        maxLength={SHARE_TEXT_MAX_CHARACTERS}
-                        className="h-[205px] w-full resize-none bg-transparent px-5 py-5 text-[17px] leading-8 text-white outline-none placeholder:text-white/30 sm:h-[230px]"
-                      />
-                    </div>
-
-                    <div className="mt-7 flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
-                      <div className="flex flex-wrap items-center gap-4 text-white/60">
-                        <InlineStat
-                          icon={<FileText className="h-4 w-4" strokeWidth={1.8} />}
-                          value={draft.length.toString()}
-                          label="characters"
-                        />
-                        <span className="hidden h-10 w-px bg-white/10 sm:block" />
-                        <InlineStat
-                          icon={<Clock3 className="h-4 w-4" strokeWidth={1.8} />}
-                          value="5"
-                          label="min read"
-                        />
-                      </div>
-
-                      <GlowButton
-                        onClick={handleSend}
-                        disabled={loading || !draft.trim()}
-                      >
-                        <span className="inline-flex items-center gap-3 text-lg">
-                          <span>{loading ? "Creating..." : "Create Link"}</span>
-                          <ArrowRight className="h-[19px] w-[19px]" strokeWidth={2} />
-                        </span>
-                      </GlowButton>
-                    </div>
-                  </>
-                )}
-
-                {mode === "send" && sentShare && (
-                  <div className="flex h-full flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between gap-4">
-                        <span className="text-[15px] font-medium text-white/76">
-                          Access code ready
-                        </span>
-                        <span className="text-[15px] text-white/68">
-                          {countdownLabel}
-                        </span>
-                      </div>
-
-                      <div className="mt-7 rounded-[24px] border border-white/8 bg-[#171b35] px-5 py-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
-                        <p className="text-sm text-white/48">
-                          Send this code to the other device.
-                        </p>
-                        <div className="mt-5 break-all font-mono text-5xl tracking-[0.3em] text-white">
-                          {shareCode}
-                        </div>
-                      </div>
-
-                      <div className="mt-4 flex flex-wrap gap-2">
-                        <span className="rounded-full border border-white/8 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-white/62">
-                          Text share
-                        </span>
-                        <span className="rounded-full border border-white/8 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-white/62">
-                          {sentShare.burnAfterReading
-                            ? "Burn after read"
-                            : "Reusable"}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                      <div className="flex flex-wrap items-center gap-3">
-                        <StatCard
-                          icon={<Clock3 className="h-4 w-4" strokeWidth={1.8} />}
-                          value={formatCountdown(secondsLeft)}
-                          label="remaining"
-                        />
-                      </div>
-
-                      <div className="flex flex-col gap-3 sm:flex-row">
-                        <GlowButton
-                          variant="secondary"
-                          onClick={() => handleCopy(shareCode, "access-code")}
-                        >
-                          {copiedTarget === "access-code"
-                            ? "Copied"
-                            : "Copy code"}
-                        </GlowButton>
-                        <GlowButton onClick={resetShareState}>New Share</GlowButton>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {mode === "receive" && (
-                  <>
-                    <div className="flex items-center justify-between text-[15px] font-medium text-white/76">
-                      <span className="text-white/72">Enter your access code</span>
-                      <span className="text-white/68">6 digits</span>
-                    </div>
-
-                    <div className="mt-7 flex flex-col gap-5 xl:flex-row xl:items-start">
-                      <input
-                        value={inputCode}
-                        onChange={(event) =>
-                          setInputCode(
-                            event.target.value.replace(/\D/g, "").slice(0, 6)
-                          )
-                        }
-                        onKeyDown={handleReceiveInputKeyDown}
-                        placeholder="000000"
-                        inputMode="numeric"
-                        className="h-[58px] w-full rounded-[18px] border border-white/8 bg-[#171b35] px-5 text-center font-mono text-2xl tracking-[0.32em] text-white outline-none transition placeholder:text-white/26 focus:border-[#705cff]"
-                      />
-
-                      <GlowButton
-                        onClick={handleFetch}
-                        disabled={loading || inputCode.trim().length !== 6}
-                      >
-                        <span className="inline-flex items-center gap-3">
-                          <span>{loading ? "Opening..." : "Open Link"}</span>
-                        </span>
-                      </GlowButton>
-                    </div>
-
-                    {!receivedShare && (
-                      <div className="mt-7 rounded-[24px] border border-dashed border-white/10 bg-[#171b35]/55 px-5 py-10 text-center text-white/48">
-                        Enter the six-digit code to reveal the text.
-                      </div>
-                    )}
-
-                    {receivedShare && (
-                      <div className="mt-7">
-                        <div className="rounded-[24px] border border-white/8 bg-[#171b35] px-5 py-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
-                          <div className="mb-4 flex flex-wrap gap-2">
-                            <span className="rounded-full border border-white/8 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-white/62">
-                              One-time reveal
-                            </span>
-                            <span className="rounded-full border border-white/8 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-white/62">
-                              Copy to burn
-                            </span>
-                          </div>
-
-                          <div className="rounded-[20px] border border-white/8 bg-[#11152d] p-4 text-[16px] leading-8 whitespace-pre-wrap text-white/78">
-                            {receivedShare.text}
-                          </div>
-                        </div>
-
-                        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-end">
-                          <GlowButton
-                            variant="secondary"
-                            onClick={() =>
-                              handleCopy(
-                                receivedShare.text,
-                                "received-content"
-                              )
-                            }
-                          >
-                            {copiedTarget === "received-content"
-                              ? "Copied"
-                              : "Copy & Burn"}
-                          </GlowButton>
-                          <GlowButton
-                            onClick={() => {
-                              setReceivedCode("");
-                              setReceivedShare(null);
-                              setError("");
-                            }}
-                          >
-                            Close
-                          </GlowButton>
-                        </div>
-                      </div>
-                    )}
-                  </>
-                )}
+            <div className="mt-9 grid max-w-md grid-cols-3 border-y border-[#c9c7bd] py-4 text-sm">
+              <div>
+                <strong className="block text-[#171714]">5 min</strong>
+                <span className="text-[#77766f]">expiry</span>
               </div>
+              <div className="border-l border-[#c9c7bd] pl-5">
+                <strong className="block text-[#171714]">6 digit</strong>
+                <span className="text-[#77766f]">access code</span>
+              </div>
+              <div className="border-l border-[#c9c7bd] pl-5">
+                <strong className="block text-[#171714]">1 time</strong>
+                <span className="text-[#77766f]">retrieval</span>
+              </div>
+            </div>
+
+            <a href="/ocr" className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#2457f5] hover:underline">
+              Need text from an image? Use OCR
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+
+          <div id="share-workspace" className="scroll-mt-28 overflow-hidden rounded-2xl border border-[#c9c7bd] bg-white shadow-[0_18px_50px_-34px_rgba(23,23,20,0.32)]">
+            <div className="flex border-b border-[#d8d6cd] bg-[#faf9f5] px-3">
+              <SidebarCard
+                active={mode === "send"}
+                label="Send text"
+                onClick={() => {
+                  setMode("send");
+                  setError("");
+                }}
+                icon={<PenLine className="h-4 w-4" strokeWidth={2} />}
+              />
+              <SidebarCard
+                active={mode === "receive"}
+                label="Receive text"
+                onClick={() => {
+                  setMode("receive");
+                  setError("");
+                }}
+                icon={<Download className="h-4 w-4" strokeWidth={2} />}
+              />
+            </div>
+
+            <div className="min-h-[470px] p-5 sm:p-8">
+              {error && (
+                <div role="alert" className="mb-5 rounded-lg border border-[#d88484] bg-[#fff1f1] px-4 py-3 text-sm font-medium text-[#8b2525]">
+                  {error}
+                </div>
+              )}
+
+              {mode === "send" && !sentShare && (
+                <>
+                  <div className="flex items-end justify-between gap-4">
+                    <div>
+                      <h2 className="text-xl font-extrabold tracking-tight text-[#171714]">What do you need to move?</h2>
+                      <p className="mt-1 text-sm text-[#77766f]">Enter sends. Shift + Enter adds a new line.</p>
+                    </div>
+                    <span className="shrink-0 text-xs font-semibold text-[#77766f]">
+                      {draft.length.toLocaleString()} / {SHARE_TEXT_MAX_CHARACTERS.toLocaleString()}
+                    </span>
+                  </div>
+
+                  <textarea
+                    value={draft}
+                    onChange={(event) => setDraft(event.target.value.slice(0, SHARE_TEXT_MAX_CHARACTERS))}
+                    onKeyDown={handleComposerKeyDown}
+                    placeholder="Paste a URL, command, address, note..."
+                    spellCheck
+                    maxLength={SHARE_TEXT_MAX_CHARACTERS}
+                    className="mt-6 h-[235px] w-full resize-none rounded-xl border border-[#c9c7bd] bg-[#faf9f5] px-4 py-4 text-base leading-7 text-[#171714] outline-none transition placeholder:text-[#a09f98] focus:border-[#2457f5] focus:bg-white"
+                  />
+
+                  <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex items-center gap-4">
+                      <InlineStat icon={<FileText className="h-4 w-4" />} value={draft.length.toString()} label="characters" />
+                      <InlineStat icon={<Clock3 className="h-4 w-4" />} value="5 min" label="auto-expiry" />
+                    </div>
+                    <GlowButton onClick={handleSend} disabled={loading || !draft.trim()}>
+                      <span className="inline-flex items-center gap-2">
+                        {loading ? "Creating code..." : "Create access code"}
+                        <ArrowRight className="h-4 w-4" />
+                      </span>
+                    </GlowButton>
+                  </div>
+                </>
+              )}
+
+              {mode === "send" && sentShare && (
+                <div>
+                  <div className="flex items-start justify-between gap-5">
+                    <div>
+                      <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#2457f5]">Ready to receive</p>
+                      <h2 className="mt-2 text-2xl font-extrabold tracking-tight">Use this code on the other device</h2>
+                    </div>
+                    <span className="font-mono text-sm font-bold text-[#5f5e57]">{countdownLabel}</span>
+                  </div>
+
+                  <div className="mt-7 rounded-xl border border-[#c9c7bd] bg-[#f0efe9] px-5 py-10 text-center">
+                    <div className="font-mono text-4xl font-bold tracking-[0.28em] text-[#171714] sm:text-5xl">{shareCode}</div>
+                    <p className="mt-4 text-sm text-[#696860]">The code expires in five minutes and works once.</p>
+                  </div>
+
+                  <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <StatCard icon={<Clock3 className="h-4 w-4" />} value={formatCountdown(secondsLeft)} label="remaining" />
+                    <div className="flex gap-3">
+                      <GlowButton variant="secondary" onClick={() => handleCopy(shareCode, "access-code")}>
+                        {copiedTarget === "access-code" ? "Copied" : "Copy code"}
+                      </GlowButton>
+                      <GlowButton onClick={resetShareState}>Start over</GlowButton>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {mode === "receive" && (
+                <>
+                  <div>
+                    <h2 className="text-xl font-extrabold tracking-tight text-[#171714]">Enter the code from the sending device</h2>
+                    <p className="mt-1 text-sm text-[#77766f]">The text is removed after you copy it.</p>
+                  </div>
+
+                  <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                    <input
+                      value={inputCode}
+                      onChange={(event) => setInputCode(event.target.value.replace(/\D/g, "").slice(0, 6))}
+                      onKeyDown={handleReceiveInputKeyDown}
+                      placeholder="000000"
+                      inputMode="numeric"
+                      aria-label="Six-digit access code"
+                      className="h-14 w-full rounded-lg border border-[#c9c7bd] bg-[#faf9f5] px-5 text-center font-mono text-2xl font-bold tracking-[0.28em] text-[#171714] outline-none transition placeholder:text-[#bbb9b0] focus:border-[#2457f5] focus:bg-white"
+                    />
+                    <GlowButton onClick={handleFetch} disabled={loading || inputCode.trim().length !== 6}>
+                      {loading ? "Opening..." : "Open share"}
+                    </GlowButton>
+                  </div>
+
+                  {!receivedShare && (
+                    <div className="mt-7 flex min-h-[230px] items-center justify-center rounded-xl border border-dashed border-[#c9c7bd] bg-[#faf9f5] px-6 text-center text-sm text-[#77766f]">
+                      Your received text will appear here.
+                    </div>
+                  )}
+
+                  {receivedShare && (
+                    <div className="mt-7">
+                      <div className="rounded-xl border border-[#c9c7bd] bg-[#faf9f5] p-4">
+                        <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.14em] text-[#2457f5]">One-time share</p>
+                        <div className="max-h-64 overflow-auto whitespace-pre-wrap rounded-lg border border-[#d8d6cd] bg-white p-4 text-base leading-7 text-[#282824]">{receivedShare.text}</div>
+                      </div>
+                      <div className="mt-5 flex flex-wrap justify-end gap-3">
+                        <GlowButton variant="secondary" onClick={() => handleCopy(receivedShare.text, "received-content")}>
+                          {copiedTarget === "received-content" ? "Copied" : "Copy and remove"}
+                        </GlowButton>
+                        <GlowButton onClick={() => { setReceivedCode(""); setReceivedShare(null); setError(""); }}>
+                          Close
+                        </GlowButton>
+                      </div>
+                    </div>
+                  )}
+                </>
+              )}
             </div>
           </div>
         </div>
 
-        <div className="relative mx-auto mt-16 max-w-[1045px]">
-          <div className="pointer-events-none absolute left-1/2 top-0 h-28 w-52 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(113,92,255,0.24),transparent_72%)] blur-3xl" />
-          <div className="grid gap-10 md:grid-cols-3">
-            {featureCards.map((feature, index) => (
-              <div
-                key={feature.title}
-                className={`px-5 text-center md:px-8 ${
-                  index < featureCards.length - 1
-                    ? "md:border-r md:border-white/8"
-                    : ""
-                }`}
-              >
-                <span className="mx-auto flex h-[58px] w-[58px] items-center justify-center rounded-[20px] border border-white/8 bg-[linear-gradient(180deg,rgba(109,95,255,0.16),rgba(39,43,90,0.14))] text-[#7d93ff] shadow-[0_18px_40px_-26px_rgba(113,92,255,0.9)]">
-                  {feature.icon}
-                </span>
-                <h3 className="mt-6 text-[30px] font-semibold tracking-tight text-white sm:text-[32px] md:text-[20px]">
-                  {feature.title}
-                </h3>
-                <p className="mx-auto mt-4 max-w-[240px] text-base leading-8 text-white/52 md:text-[15px] md:leading-7">
-                  {feature.description}
-                </p>
+        <div className="mt-20 grid border-y border-[#c9c7bd] md:grid-cols-3">
+          {featureCards.map((feature, index) => (
+            <div key={feature.title} className={`flex gap-4 px-2 py-8 md:px-7 ${index < featureCards.length - 1 ? "md:border-r md:border-[#c9c7bd]" : ""}`}>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#e5ebff] text-[#2457f5]">{feature.icon}</span>
+              <div>
+                <h3 className="font-extrabold tracking-tight text-[#171714]">{feature.title}</h3>
+                <p className="mt-1 text-sm leading-6 text-[#696860]">{feature.description}</p>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -12,19 +12,19 @@ export default function InfoPage({
   children: ReactNode;
 }) {
   return (
-    <div className="px-4 py-10 sm:px-6 sm:py-12">
-      <div className="mx-auto max-w-3xl rounded-[2rem] border border-white/10 bg-[linear-gradient(180deg,rgba(18,21,45,0.97)_0%,rgba(11,15,33,0.98)_100%)] p-6 text-white shadow-[0_35px_80px_-45px_rgba(0,0,0,1)] backdrop-blur-xl sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[#7d93ff]">
+    <div className="px-5 py-12 sm:px-8 sm:py-16">
+      <div className="mx-auto max-w-3xl rounded-2xl border border-[#c9c7bd] bg-white p-6 text-[#171714] shadow-[0_18px_50px_-36px_rgba(23,23,20,0.3)] sm:p-9">
+        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#2457f5]">
           {eyebrow}
         </p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+        <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[#171714] sm:text-4xl">
           {title}
         </h1>
-        <p className="mt-3 text-sm leading-7 text-white/62 sm:text-base">
+        <p className="mt-3 text-sm leading-7 text-[#696860] sm:text-base">
           {intro}
         </p>
 
-        <div className="mt-8 space-y-6 text-sm leading-7 text-white/62 sm:text-base">
+        <div className="mt-8 space-y-6 text-sm leading-7 text-[#55544e] sm:text-base [&_strong]:text-[#171714] [&_a]:font-semibold [&_a]:text-[#2457f5]">
           {children}
         </div>
       </div>
