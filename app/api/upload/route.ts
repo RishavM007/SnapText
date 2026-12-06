@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
         }
 
 
-        console.log("Text Recieved : ", text)
+        // console.log("Text Recieved : ", text)
 
         const code = generateCode();
 
@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
         });
 
 
-    } catch (error) {
+    } catch {
         return NextResponse.json(
             { error: "Something went wrong" },
             { status: 500 }
