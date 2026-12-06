@@ -46,7 +46,8 @@ export default function SiteHeader() {
         >
           <BrandMark
             className="shrink-0"
-            labelClassName={isHome ? "!text-white" : ""}
+            eager
+            variant={isHome ? "white" : "gradient"}
           />
 
           <nav className="hidden h-full items-center gap-7 md:flex">
