@@ -378,9 +378,11 @@ export default function SnapText() {
 
   return (
     <section className="relative min-h-screen overflow-hidden bg-black px-5 pb-8 pt-24 text-white sm:px-8 sm:pt-28">
-      <div className="absolute inset-0">
+      <div aria-hidden="true" className="absolute inset-0 overflow-hidden bg-black">
         <GradientASCII
           colors={["#1e3fd8", "#f6f8ff", "#a5d8ff", "#38bdf8"]}
+          mobileColors={["#030818", "#0a3da6", "#1559d7", "#0b75bb"]}
+          tabletColors={["#050a1a", "#0b46bc", "#1766e3", "#0b7fc3"]}
           shape="horizon"
           characters=" =+xX0S8#@"
           cellSize={18}

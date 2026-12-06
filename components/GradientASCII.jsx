@@ -424,6 +424,8 @@ const buildAtlas = (gl, characters, fontFamily) => {
 
 const GradientASCII = ({
   colors = DEFAULT_COLORS,
+  mobileColors,
+  tabletColors,
   shape = 'horizon',
   characters = DEFAULT_CHARACTERS,
   cellSize = 18,
@@ -453,9 +455,17 @@ const GradientASCII = ({
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
   const wakeRef = useRef(null);
-  const palette = (Array.isArray(colors) && colors.length ? colors : DEFAULT_COLORS).slice(0, MAX_COLORS);
+  const normalizePalette = (value, fallback) => {
+    const next = (Array.isArray(value) && value.length ? value : fallback).slice(0, MAX_COLORS);
+    return next.length > 1 ? next : [next[0], next[0]];
+  };
+  const palette = normalizePalette(colors, DEFAULT_COLORS);
+  const mobilePalette = normalizePalette(mobileColors, palette);
+  const tabletPalette = normalizePalette(tabletColors, palette);
   const settings = {
-    colors: palette.length > 1 ? palette : [palette[0], palette[0]],
+    colors: palette,
+    mobileColors: mobilePalette,
+    tabletColors: tabletPalette,
     shape: SHAPES[shape] ?? 0,
     characters: characters || DEFAULT_CHARACTERS,
     cellSize: clamp(cellSize, 6, 64),
@@ -583,10 +593,18 @@ const GradientASCII = ({
 
     const syncPalette = () => {
       const s = settingsRef.current;
-      const key = s.colors.join(',');
-      if (key === paletteKey) return;
-      paletteKey = key;
-      s.colors.forEach((color, i) => ramp.set(toLab(parse(color)), i * 3));
+      const activeColors =
+        view.width < 640
+          ? s.mobileColors
+          : view.width < 1280
+            ? s.tabletColors
+            : s.colors;
+      const key = activeColors.join(',');
+      if (key !== paletteKey) {
+        paletteKey = key;
+        activeColors.forEach((color, i) => ramp.set(toLab(parse(color)), i * 3));
+      }
+      return activeColors;
     };
 
     const bindGlyphs = (program, width, height) => {
@@ -627,7 +645,7 @@ const GradientASCII = ({
       const s = settingsRef.current;
       const aspect = view.width / view.height;
       syncAtlas();
-      syncPalette();
+      const activeColors = syncPalette();
       gl.bindVertexArray(vao);
       gl.disable(gl.BLEND);
 
@@ -640,7 +658,7 @@ const GradientASCII = ({
       gl.uniform1f(fu.uTime, time);
       gl.uniform1i(fu.uShape, s.shape);
       gl.uniform3fv(fu.uRamp, ramp);
-      gl.uniform1i(fu.uCount, s.colors.length);
+      gl.uniform1i(fu.uCount, activeColors.length);
       gl.uniform1f(fu.uScale, s.scale);
       gl.uniform1f(fu.uSoftness, s.softness);
       gl.uniform1f(fu.uFlow, s.flow);
