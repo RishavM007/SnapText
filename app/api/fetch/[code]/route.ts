@@ -1,31 +1,50 @@
 import { NextResponse } from "next/server";
-import { redis } from "@/lib/redis";
+import { getRedis } from "@/lib/redis";
+import { normalizeStoredSharePayload } from "@/lib/share";
 
 export async function GET(
-    request: Request,
-    { params }: {
-        params: Promise<{ code: string }>
-    } 
+  request: Request,
+  { params }: { params: Promise<{ code: string }> }
 ) {
   try {
-    const { code } = await params;  // destructuring the params
+    void request;
+    const { code } = await params;
+    const redis = getRedis();
 
-    const text = await redis.get(code); 
+    const rawShare = await redis.get<unknown>(code);
 
-    if (!text) {
+    if (!rawShare) {
       return NextResponse.json(
         { error: "Code expired or not found" },
         { status: 404 }
       );
     } 
 
-    await redis.del(code);
+    const share = normalizeStoredSharePayload(rawShare);
 
-    return NextResponse.json({ text });
+    if (!share) {
+      return NextResponse.json(
+        { error: "Stored share payload is invalid" },
+        { status: 500 }
+      );
+    }
 
-  } catch {
+    if (share.expiresAt <= Date.now() || share.status === "expired") {
+      return NextResponse.json({ error: "Code expired or not found" }, { status: 410 });
+    }
+
+    if (share.status === "received") {
+      return NextResponse.json(
+        { error: "This share has already been opened" },
+        { status: 410 }
+      );
+    }
+
+    return NextResponse.json(share);
+  } catch (error) {
+    console.error("Fetch API failed:", error);
     return NextResponse.json(
-      { error: "Something went wrong" },
+      { error: "Unable to fetch text right now" },
       { status: 500 }
     );
   }
