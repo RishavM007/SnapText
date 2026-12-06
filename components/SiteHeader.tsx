@@ -7,7 +7,6 @@ import { useEffect, useState } from "react";
 
 const navItems = [
   { href: "/", label: "Share text" },
-  { href: "/ocr", label: "Image to text" },
   { href: "/about", label: "How it works" },
   { href: "/privacy-policy", label: "Privacy" },
 ];

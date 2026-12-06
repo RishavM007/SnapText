@@ -405,22 +405,17 @@ export default function SnapText() {
       </div>
       <div className="relative mx-auto grid w-full max-w-[1800px] items-start gap-10 lg:min-h-[calc(100svh-8rem)] lg:grid-cols-[0.92fr_1.08fr] lg:items-center lg:gap-20 2xl:gap-28">
         <div className="lg:pb-8">
-          <h1 className="text-[clamp(1.45rem,4.7vw,5.4rem)] font-extrabold leading-[0.94] tracking-[-0.055em] text-white">
+          <h1 className="text-[clamp(1.4rem,3.8vw,4.25rem)] font-extrabold leading-[0.96] tracking-[-0.05em] text-white">
             <span className="block whitespace-nowrap">Ephemeral Cross-Device</span>
             <span className="block whitespace-nowrap">Information Sharing</span>
           </h1>
-          <p className="mt-8 max-w-2xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8 xl:text-xl xl:leading-9">
+          <p className="mt-6 max-w-2xl text-sm leading-6 text-white/70 sm:text-base sm:leading-7 xl:text-lg xl:leading-8">
             Enter text on one device. Use the six-digit code on the other.
-            Unopened shares expire after five minutes.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold text-white/60 sm:text-sm xl:text-base">
+          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold text-white/60 sm:text-sm">
             <span>No account</span><span aria-hidden="true">/</span>
-            <span>One-time retrieval</span><span aria-hidden="true">/</span>
-            <span>Five-minute expiry</span>
+            <span>One-time retrieval</span>
           </div>
-          <a href="/ocr" className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-white underline decoration-white/40 underline-offset-4 transition hover:decoration-white xl:text-base">
-            Extract text from an image <ArrowRight className="h-4 w-4" />
-          </a>
         </div>
 
         <div id="share-workspace" className="scroll-mt-24 overflow-hidden rounded-[24px] border border-white/16 bg-[#09090b]/94 shadow-[0_30px_100px_-42px_rgba(0,0,0,0.9)]">
@@ -446,7 +441,7 @@ export default function SnapText() {
             />
           </div>
 
-          <div className="min-h-[500px] p-5 sm:p-8 lg:p-10 2xl:min-h-[540px] 2xl:p-12">
+          <div className="min-h-[560px] p-5 sm:p-8 lg:p-10 2xl:min-h-[600px] 2xl:p-12">
             {error && (
               <div role="alert" className="mb-5 rounded-xl border border-red-400/25 bg-red-400/10 px-4 py-3 text-sm text-red-100">
                 {error}
@@ -472,7 +467,7 @@ export default function SnapText() {
                   placeholder="Paste text..."
                   spellCheck
                   maxLength={SHARE_TEXT_MAX_CHARACTERS}
-                  className="mt-6 h-[250px] w-full resize-none rounded-xl border border-white/12 bg-white/[0.045] px-5 py-5 text-base leading-7 text-white outline-none transition placeholder:text-white/25 focus:border-white/35 focus:bg-white/[0.06] 2xl:h-[280px] 2xl:text-lg"
+                  className="mt-6 h-[310px] w-full resize-none rounded-xl border border-white/12 bg-white/[0.045] px-5 py-5 text-base leading-7 text-white outline-none transition placeholder:text-white/25 focus:border-white/35 focus:bg-white/[0.06] 2xl:h-[350px]"
                 />
 
                 <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
