@@ -227,7 +227,7 @@ export default function OcrWorkspace() {
     <div className="bg-[#f5f4ef] px-5 pb-16 pt-28 text-[#171714] sm:px-8 sm:pt-32 md:pt-36">
       <div className="mx-auto max-w-6xl">
         <div className="mb-5 text-center sm:mb-6">
-          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#2457f5]">
+          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#111111]">
             IMAGE TO TEXT
           </p>
           <h1 className="mt-3 text-3xl font-extrabold tracking-[-0.04em] text-[#171714] sm:text-4xl md:text-5xl">
@@ -278,7 +278,7 @@ export default function OcrWorkspace() {
                     step={0.05}
                     value={zoom}
                     onChange={(event) => setZoom(Number(event.target.value))}
-                    className="w-full accent-sky-600"
+                    className="w-full accent-black"
                   />
                   <button
                     type="button"
@@ -294,7 +294,7 @@ export default function OcrWorkspace() {
                     type="button"
                     disabled={isLoading}
                     onClick={() => void generateText()}
-                    className="rounded-lg bg-[#2457f5] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#1747dc] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="rounded-lg bg-[#111111] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#000000] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {isLoading ? "Generating..." : "Generate text"}
                   </button>
@@ -303,7 +303,7 @@ export default function OcrWorkspace() {
 
               <aside className="rounded-xl border border-[#d8d6cd] bg-[#faf9f5] p-4">
                 <div className="mb-3 flex items-center justify-between gap-3">
-                  <h2 className="text-sm font-extrabold uppercase tracking-[0.16em] text-[#2457f5]">
+                  <h2 className="text-sm font-extrabold uppercase tracking-[0.16em] text-[#111111]">
                     Extracted Text
                   </h2>
                   {confidence !== null && (
@@ -334,7 +334,7 @@ export default function OcrWorkspace() {
                   <button
                     type="button"
                     onClick={() => void copyResult()}
-                    className="rounded-lg bg-[#2457f5] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#1747dc]"
+                    className="rounded-lg bg-[#111111] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#000000]"
                   >
                     Copy text
                   </button>

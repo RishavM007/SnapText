@@ -71,7 +71,7 @@ export default function ContactPage() {
         <div className="flex flex-wrap items-center justify-center gap-3">
           <a
             href="mailto:support@snaptext.app"
-            className="rounded-lg bg-[#2457f5] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#1747dc]"
+            className="rounded-lg bg-[#111111] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#000000]"
           >
             Email support
           </a>
@@ -89,7 +89,7 @@ export default function ContactPage() {
           <div className="grid gap-10 rounded-2xl border border-[#c9c7bd] bg-white px-6 py-8 text-[#171714] shadow-[0_18px_50px_-36px_rgba(23,23,20,0.3)] md:grid-cols-3 lg:px-8">
             {channels.map((channel) => (
               <div key={channel.title}>
-                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#2457f5]">
+                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#111111]">
                   {channel.title}
                 </p>
                 <p className="mt-3 text-xl font-extrabold text-[#171714]">
@@ -104,7 +104,7 @@ export default function ContactPage() {
         </section>
 
         <section className="mt-16 rounded-2xl border border-[#c9c7bd] bg-[#ecebe5] px-6 py-8 text-[#171714] sm:px-8 sm:py-10 lg:px-10 lg:py-12">
-          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#2457f5]">
+          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#111111]">
             FAQ
           </p>
           <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#171714] sm:text-4xl">

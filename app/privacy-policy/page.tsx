@@ -45,7 +45,7 @@ export default function PrivacyPolicyPage() {
       <div className="mx-auto mt-14 w-full max-w-[1320px] px-4 sm:mt-16 sm:px-6 lg:mt-20 lg:px-8">
         <section className="grid gap-12 lg:grid-cols-[220px_minmax(0,1fr)]">
           <aside className="rounded-xl border border-[#c9c7bd] bg-[#ecebe5] p-5 text-[#171714] lg:sticky lg:top-24 lg:self-start">
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#2457f5]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#111111]">
               On this page
             </p>
             <nav className="mt-4 space-y-2 border-l border-[#c9c7bd] pl-4">
@@ -53,7 +53,7 @@ export default function PrivacyPolicyPage() {
                 <a
                   key={section.id}
                   href={`#${section.id}`}
-                  className="block py-2 text-sm font-medium text-[#626159] transition hover:text-[#2457f5]"
+                  className="block py-2 text-sm font-medium text-[#626159] transition hover:text-[#111111]"
                 >
                   {section.label}
                 </a>
@@ -212,7 +212,7 @@ export default function PrivacyPolicyPage() {
                 please visit our{" "}
                 <Link
                   href="/contact"
-                  className="font-semibold text-[#2457f5] hover:text-[#1747dc]"
+                  className="font-semibold text-[#111111] hover:text-[#000000]"
                 >
                   Contact page
                 </Link>

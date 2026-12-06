@@ -14,6 +14,7 @@ const navItems = [
 
 export default function SiteHeader() {
   const pathname = usePathname();
+  const isHome = pathname === "/";
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
@@ -30,19 +31,38 @@ export default function SiteHeader() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-[#d8d6cd] bg-[#f5f4ef]/95 px-5 backdrop-blur-sm sm:px-8">
-        <div className="mx-auto flex h-[72px] w-full max-w-7xl items-center justify-between gap-8">
-          <BrandMark className="shrink-0" />
+      <header
+        className={`fixed inset-x-0 top-0 z-40 px-4 sm:px-8 ${
+          isHome
+            ? "bg-transparent pt-4"
+            : "border-b border-[#d8d6cd] bg-[#f5f4ef]/95 backdrop-blur-sm"
+        }`}
+      >
+        <div
+          className={`mx-auto flex w-full max-w-[1800px] items-center justify-between gap-8 ${
+            isHome
+              ? "h-14 rounded-full border border-white/15 bg-black/45 px-3 shadow-[0_12px_40px_rgba(0,0,0,0.2)] backdrop-blur-xl sm:px-4"
+              : "h-[72px]"
+          }`}
+        >
+          <BrandMark
+            className="shrink-0"
+            labelClassName={isHome ? "!text-white" : ""}
+          />
 
-          <nav className="hidden h-full items-center gap-8 md:flex">
+          <nav className="hidden h-full items-center gap-7 md:flex">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 className={`flex h-full items-center border-b-2 pt-0.5 text-sm font-semibold transition ${
-                  isActive(item.href)
-                    ? "border-[#2457f5] text-[#171714]"
-                    : "border-transparent text-[#6a6962] hover:text-[#171714]"
+                  isHome
+                    ? isActive(item.href)
+                      ? "border-white text-white"
+                      : "border-transparent text-white/58 hover:text-white"
+                    : isActive(item.href)
+                      ? "border-[#111111] text-[#171714]"
+                      : "border-transparent text-[#6a6962] hover:text-[#171714]"
                 }`}
               >
                 {item.label}
@@ -52,7 +72,11 @@ export default function SiteHeader() {
 
           <Link
             href="/#share-workspace"
-            className="hidden h-10 items-center justify-center rounded-lg bg-[#2457f5] px-5 text-sm font-bold text-white transition hover:bg-[#1747dc] md:inline-flex"
+            className={`hidden h-10 items-center justify-center rounded-lg px-5 text-sm font-bold transition md:inline-flex ${
+              isHome
+                ? "h-9 rounded-full bg-white px-4 text-black hover:bg-white/88"
+                : "bg-[#111111] text-white hover:bg-[#000000]"
+            }`}
           >
             Open SnapText
           </Link>
@@ -61,7 +85,11 @@ export default function SiteHeader() {
             type="button"
             onClick={() => setIsOpen(true)}
             aria-label="Open menu"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#c9c7bd] bg-white text-[#171714] md:hidden"
+            className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border md:hidden ${
+              isHome
+                ? "h-9 w-9 rounded-full border-white/20 bg-white/10 text-white"
+                : "border-[#c9c7bd] bg-white text-[#171714]"
+            }`}
           >
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
               <path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
@@ -94,7 +122,7 @@ export default function SiteHeader() {
                   href={item.href}
                   onClick={() => setIsOpen(false)}
                   className={`border-b border-[#d8d6cd] px-1 py-5 text-2xl font-bold tracking-tight ${
-                    isActive(item.href) ? "text-[#2457f5]" : "text-[#171714]"
+                    isActive(item.href) ? "text-[#111111]" : "text-[#171714]"
                   }`}
                 >
                   {item.label}
@@ -105,7 +133,7 @@ export default function SiteHeader() {
             <Link
               href="/#share-workspace"
               onClick={() => setIsOpen(false)}
-              className="inline-flex h-12 items-center justify-center rounded-lg bg-[#2457f5] px-6 text-sm font-bold text-white"
+              className="inline-flex h-12 items-center justify-center rounded-lg bg-[#111111] px-6 text-sm font-bold text-white"
             >
               Open SnapText
             </Link>

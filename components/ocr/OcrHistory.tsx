@@ -27,7 +27,7 @@ export default function OcrHistory({
   return (
     <section className="mt-6">
       <div className="mb-3 flex items-center justify-between gap-3">
-        <h2 className="text-sm font-extrabold uppercase tracking-[0.16em] text-[#2457f5]">
+        <h2 className="text-sm font-extrabold uppercase tracking-[0.16em] text-[#111111]">
           Image Text History
         </h2>
         <span className="text-xs font-medium text-[#77766f]">
@@ -66,7 +66,7 @@ export default function OcrHistory({
                 <button
                   type="button"
                   onClick={() => onSelect(item.text)}
-                  className="rounded-md bg-[#2457f5] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#1747dc]"
+                  className="rounded-md bg-[#111111] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#000000]"
                 >
                   View
                 </button>

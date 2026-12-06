@@ -51,7 +51,7 @@ export default function ImageDropzone({
       onDrop={handleDrop}
       className={`rounded-xl border border-dashed p-4 text-center transition ${
         isDragging
-          ? "border-[#2457f5] bg-[#eef2ff]"
+          ? "border-[#111111] bg-[#f4f4f1]"
           : "border-[#c9c7bd] bg-[#faf9f5]"
       }`}
     >
@@ -65,7 +65,7 @@ export default function ImageDropzone({
       />
 
       <div className="mx-auto flex min-h-36 max-w-xl flex-col items-center justify-center gap-3">
-        <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#2457f5] text-white">
+        <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#111111] text-white">
           <span className="text-xl font-semibold">+</span>
         </div>
         <div>
@@ -80,7 +80,7 @@ export default function ImageDropzone({
           type="button"
           disabled={disabled}
           onClick={() => inputRef.current?.click()}
-          className="rounded-lg bg-[#2457f5] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#1747dc] disabled:cursor-not-allowed disabled:opacity-50"
+          className="rounded-lg bg-[#111111] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#000000] disabled:cursor-not-allowed disabled:opacity-50"
         >
           Choose image
         </button>

@@ -16,7 +16,7 @@ export default function PageHero({
   return (
     <section className="w-full border-b border-[#c9c7bd] bg-[#ecebe5] px-5 pb-16 pt-32 text-[#171714] sm:px-8 sm:pb-20 sm:pt-36">
       <div className="mx-auto max-w-5xl text-center">
-        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#2457f5]">
+        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#111111]">
           {eyebrow}
         </p>
         <h1 className="mx-auto mt-4 max-w-4xl text-4xl font-extrabold tracking-[-0.04em] sm:text-5xl lg:text-6xl">

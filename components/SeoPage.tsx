@@ -20,7 +20,7 @@ export default function SeoContent({
       <div className="mx-auto max-w-4xl">
         <article className="rounded-2xl border border-[#c9c7bd] bg-white px-5 py-7 shadow-[0_18px_50px_-36px_rgba(23,23,20,0.3)] sm:px-9 sm:py-10">
           <header className="mb-8">
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#2457f5]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#111111]">
               SNAPTEXT GUIDE
             </p>
             <h1 className="mb-3 mt-3 text-3xl font-extrabold tracking-tight text-[#171714] sm:text-4xl">
@@ -44,7 +44,7 @@ export default function SeoContent({
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="font-semibold text-[#2457f5] underline transition hover:text-[#1747dc]"
+                      className="font-semibold text-[#111111] underline transition hover:text-[#000000]"
                     >
                       {link.text}
                     </Link>
@@ -65,7 +65,7 @@ export default function SeoContent({
           </p>
           <Link
             href="/"
-            className="inline-block rounded-lg bg-[#2457f5] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#1747dc]"
+            className="inline-block rounded-lg bg-[#111111] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#000000]"
           >
             Start Using SnapText
           </Link>

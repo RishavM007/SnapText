@@ -55,7 +55,7 @@ export default function AboutPage() {
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/"
-            className="rounded-lg bg-[#2457f5] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#1747dc]"
+            className="rounded-lg bg-[#111111] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#000000]"
           >
             Open SnapText
           </Link>
@@ -72,7 +72,7 @@ export default function AboutPage() {
         <section className="rounded-2xl border border-[#c9c7bd] bg-white px-6 py-8 text-[#171714] shadow-[0_18px_50px_-36px_rgba(23,23,20,0.3)] sm:px-8 sm:py-10 lg:px-10 lg:py-12">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_320px]">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#2457f5]">
+              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#111111]">
                 WHO WE ARE
               </p>
               <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#171714] sm:text-4xl">
@@ -99,7 +99,7 @@ export default function AboutPage() {
               <ul className="mt-5 space-y-4 text-sm leading-7 text-[#626159]">
                 {useCases.map((useCase) => (
                   <li key={useCase} className="flex gap-3">
-                    <span className="mt-2 h-2 w-2 rounded-full bg-[#2457f5]" />
+                    <span className="mt-2 h-2 w-2 rounded-full bg-[#111111]" />
                     <span>{useCase}</span>
                   </li>
                 ))}
@@ -110,7 +110,7 @@ export default function AboutPage() {
 
         <section className="mt-16">
           <div className="mx-auto max-w-5xl text-center">
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#2457f5]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#111111]">
               PRODUCT PRINCIPLES
             </p>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#171714] sm:text-4xl">
@@ -135,7 +135,7 @@ export default function AboutPage() {
         <section className="mt-16 rounded-2xl border border-[#c9c7bd] bg-[#ecebe5] px-6 py-8 text-[#171714] sm:px-8 sm:py-10 lg:px-10 lg:py-12">
           <div className="grid gap-8 lg:grid-cols-2">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#2457f5]">
+              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#111111]">
                 OUR MISSION
               </p>
               <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
